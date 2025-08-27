@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --orchid: #CBA6F7;
+  --crimson: #A30032;
+  --moss: #6B705C;
+  --mulberry: #4B244A;
+  --pearl: #F8F6F0;
+}
+
+html, body, #root { height: 100%; }
+
+.btn {
+  @apply inline-flex items-center justify-center rounded-2xl px-4 py-2 font-semibold transition shadow-soft;
+}
+.btn-primary {
+  @apply bg-orchid text-mulberry hover:brightness-105 active:brightness-95;
+}
+.btn-outline {
+  @apply border border-mulberry/30 text-mulberry hover:bg-mulberry/5;
+}
+.btn-danger {
+  @apply border border-red-500/50 text-red-400 hover:bg-red-500/10;
+}
+.btn-cart {
+  @apply relative bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-2xl px-4 py-2 font-semibold shadow-lg;
+}
+.btn-cart::after {
+  content: "✨";
+  @apply absolute -top-2 -right-2 text-xs animate-bounce;
+}
+
+.card {
+  @apply rounded-2xl border border-mulberry/10 bg-black/30 backdrop-blur; /* 🔥 Always dark */
+}
+.input {
+  @apply rounded-xl border border-mulberry/20 bg-black/40 px-3 py-2 outline-none focus:ring-2 focus:ring-orchid/60; /* 🔥 Always dark */
+}
+
+.magic-gradient {
+  background: radial-gradient(60% 80% at 20% 10%, rgba(203,166,247,0.35), transparent),
+              radial-gradient(60% 80% at 80% 20%, rgba(75,36,74,0.25), transparent),
+              radial-gradient(80% 60% at 50% 80%, rgba(163,0,50,0.15), transparent);
+}
+
+/* === Animations === */
+@keyframes shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+@keyframes twinkle {
+  0% { opacity: .2; }
+  50% { opacity: .6; }
+  100% { opacity: .2; }
+}
+@keyframes portalOpen {
+  0% { filter: brightness(1) blur(0px); transform: scale(1); }
+  60% { filter: brightness(1.8) blur(1px); transform: scale(1.03); }
+  100% { filter: brightness(1.2) blur(0px); transform: scale(1); }
+}
+@keyframes float {
+  0% { transform: translateY(0px) }
+  50% { transform: translateY(-7px) }
+  100% { transform: translateY(0px) }
+}
+.animate-float { animation: float 4s ease-in-out infinite; }
+
+/* === Dark Magical Theme === */
+body {
+  @apply bg-gradient-to-b from-[#0b0c10] to-[#1f2833] text-[#c5c6c7];
+  font-family: 'Cinzel', serif;
+}
+
+/* === Subtle Magical Glow (Enhanced) === */
+.magic-text {
+  color: #e9e2ff;
+  text-shadow: 0 0 8px rgba(160, 110, 255, 0.4),
+               0 0 16px rgba(160, 110, 255, 0.25);
+  transition: text-shadow 0.4s ease;
+}
+
+@keyframes soft-glow {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(160, 110, 255, 0.4),
+                 0 0 16px rgba(160, 110, 255, 0.25);
+  }
+  50% {
+    text-shadow: 0 0 14px rgba(190, 150, 255, 0.6),
+                 0 0 24px rgba(190, 150, 255, 0.35);
+  }
+}
+.magic-text.glow {
+  animation: soft-glow 3.5s ease-in-out infinite;
+}
+
+.magic-hover {
+  color: #e6dbff;
+  text-shadow: 0 0 6px rgba(190, 140, 255, 0.35);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.magic-hover:hover {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(210, 160, 255, 0.6),
+               0 0 22px rgba(210, 160, 255, 0.4);
+}
+
+/* === Shimmer Effect === */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.shimmer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -50%;
+  height: 100%;
+  width: 50%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer 2.5s infinite;
+}
+
+/* === Cart Badge === */
+.cart-badge {
+  @apply absolute -top-2 -right-2 flex items-center justify-center w-5 h-5 rounded-full bg-crimson text-xs text-white font-bold;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
